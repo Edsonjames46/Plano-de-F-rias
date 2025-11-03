@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plano de Férias - Departamento de Segurança</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
+      }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+      }
+      .fade {
+        transition: opacity 0.3s ease;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800 flex justify-center items-center p-4 min-h-screen">
+    <form
+      id="feriasForm"
+      class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-lg space-y-5"
+    >
+      <div class="text-center">
+        <h1 class="text-3xl font-semibold text-blue-700 mb-1">
+          Plano de Férias
+        </h1>
+        <p class="text-gray-500 text-sm">
+          Departamento de Segurança - Preenchimento obrigatório
+        </p>
+      </div>
+
+      <!-- Nome -->
+      <div>
+        <label class="block mb-1 font-medium text-gray-700"
+          >Nome Completo</label
+        >
+        <input
+          type="text"
+          name="nome"
+          placeholder="Digite seu nome completo"
+          required
+          class="w-full border rounded-lg p-2 focus:ring focus:ring-blue-200"
+        />
+      </div>
+
+      <!-- Setor -->
+      <div>
+        <label class="block mb-1 font-medium text-gray-700">Setor</label>
+        <select
+          name="setor"
+          id="setor"
+          required
+          class="w-full border rounded-lg p-2 bg-gray-50"
+        >
+          <option value="">Selecione...</option>
+          <option value="Encarregado">Encarregado</option>
+          <option value="Inspetor de Perímetro">Inspetor de Perímetro</option>
+          <option value="Vigia">Vigia</option>
+          <option value="Eletricista">Eletricista</option>
+          <option value="Técnico Segurança Eletrônica">
+            Técnico Segurança Eletrônica
+          </option>
+          <option value="Atendente de Portaria">Atendente de Portaria</option>
+          <option value="Recepção">Recepção</option>
+          <option value="Mensageiro">Mensageiro</option>
+        </select>
+      </div>
+
+      <!-- Divisão das férias -->
+      <div id="divisaoFeriasContainer" class="fade">
+        <label class="block mb-1 font-medium text-gray-700"
+          >Deseja dividir as férias em 15/15 dias?</label
+        >
+        <select
+          name="divisao"
+          id="divisao"
+          class="w-full border rounded-lg p-2 bg-gray-50"
+        >
+          <option value="Não">Não</option>
+          <option value="Sim">Sim</option>
+        </select>
+      </div>
+
+      <hr class="my-4 border-gray-200" />
+
+      <!-- 1ª Opção de Férias -->
+      <div>
+        <label class="block mb-1 font-medium text-gray-700"
+          >1ª Opção de Férias</label
+        >
+        <input
+          type="date"
+          name="dataInicio1"
+          required
+          class="border rounded-lg p-2 w-full bg-gray-50"
+        />
+      </div>
+
+      <!-- 2ª Opção de Férias -->
+      <div>
+        <label class="block mb-1 font-medium text-gray-700"
+          >2ª Opção de Férias</label
+        >
+        <input
+          type="date"
+          name="dataInicio2"
+          class="border rounded-lg p-2 w-full bg-gray-50"
+        />
+      </div>
+
+      <!-- Adiantamento do 13º -->
+      <div>
+        <label class="block mb-1 font-medium text-gray-700"
+          >Deseja adiantamento do 13º salário?</label
+        >
+        <select
+          name="adiantamento13"
+          class="w-full border rounded-lg p-2 bg-gray-50"
+        >
+          <option value="Não">Não</option>
+          <option value="Sim">Sim</option>
+        </select>
+      </div>
+
+      <!-- Botão -->
+      <button
+        type="submit"
+        class="w-full bg-blue-600 text-white font-semibold p-3 rounded-lg hover:bg-blue-700 transition-transform transform hover:scale-[1.02] shadow-md"
+      >
+        Enviar Plano de Férias
+      </button>
+
+      <!-- Status -->
+      <p id="status" class="text-center text-sm mt-2 text-gray-600"></p>
+
+      <footer class="pt-4 border-t mt-6 text-center text-gray-500 text-sm">
+        Área de Segurança -
+        <span class="font-medium text-gray-700">Edson Garcia</span>
+      </footer>
+    </form>
+
+    <script>
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbylSW1jMIDyNMpJKc7biSmRZKbwAqKP86_j2AD1HbmJj6ZzgIYyHe17ymReHUzz9hI/exec";
+
+      const form = document.getElementById("feriasForm");
+      const setorSelect = document.getElementById("setor");
+      const divisaoContainer = document.getElementById(
+        "divisaoFeriasContainer"
+      );
+      const status = document.getElementById("status");
+
+      setorSelect.addEventListener("change", () => {
+        const setor = setorSelect.value;
+        if (setor === "Vigia" || setor === "Atendente de Portaria") {
+          divisaoContainer.style.opacity = 0;
+          setTimeout(() => (divisaoContainer.style.display = "none"), 300);
+        } else {
+          divisaoContainer.style.display = "block";
+          setTimeout(() => (divisaoContainer.style.opacity = 1), 50);
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        status.textContent = "⏳ Enviando...";
+        status.className = "text-center text-blue-600 text-sm mt-2";
+        fetch(scriptURL, { method: "POST", body: new FormData(form) })
+          .then((response) => {
+            if (response.ok) {
+              status.textContent = "✅ Enviado com sucesso!";
+              status.className =
+                "text-center text-green-600 font-medium text-sm mt-2";
+              form.reset();
+            } else {
+              status.textContent = "⚠️ Erro ao enviar, tente novamente.";
+              status.className =
+                "text-center text-red-600 font-medium text-sm mt-2";
+            }
+          })
+          .catch(() => {
+            status.textContent = "⚠️ Erro de conexão.";
+            status.className =
+              "text-center text-red-600 font-medium text-sm mt-2";
+          });
+      });
+    </script>
+  </body>
+</html>
